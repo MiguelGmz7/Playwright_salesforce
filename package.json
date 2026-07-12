@@ -10,7 +10,8 @@
     "test:debug": "playwright test --debug",
     "test:ui": "playwright test --ui",
     "report": "playwright show-report",
-    "codegen": "playwright codegen"
+    "codegen": "playwright codegen",
+    "test:try": "playwright test tests/salesforce-try.spec.ts"
   },
   "keywords": [],
   "author": "",
@@ -20,5 +21,8 @@
     "@playwright/test": "^1.61.1",
     "@types/node": "^26.1.1",
     "dotenv": "^17.4.2"
+  },
+  "dependencies": {
+    "jsforce": "^3.10.19"
   }
 }

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 import { loginToSalesforce, getSalesforceCredentials, logoutFromSalesforce } from './helpers/salesforce-auth';
 
 test.describe('Salesforce Login Tests', () => {
