@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  playwright:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: playwright-salesforce
+
+    # Load credentials from a local .env file (never commit that file)
+    env_file:
+      - .env
+
+    # Mount output directories back to the host so reports survive the container
+    volumes:
+      - ./test-results:/app/test-results
+      - ./playwright-report:/app/playwright-report
+
+    # Override the default CMD to run a specific suite:
+    #   docker compose run --rm playwright npm run test:salesforce
+    command: ["npx", "playwright", "test", "--project=chromium"]
