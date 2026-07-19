@@ -1,0 +1,1 @@
+await page.goto('https://mindful-bear-vtecar-dev-ed.trailblaze.my.salesforce.com/?ec=302&startURL=%2Flightning%2Fo%2FAccount%2Flist');

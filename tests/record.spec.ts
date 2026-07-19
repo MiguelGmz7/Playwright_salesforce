@@ -1,0 +1,12 @@
+await page.goto('https://mindful-bear-vtecar-dev-ed.trailblaze.my.salesforce.com/');
+await page.getByRole('textbox', { name: 'Username' }).click();
+await page.getByRole('textbox', { name: 'Username' }).fill('auto.bot@test.com');
+await page.getByRole('textbox', { name: 'Password' }).click();
+await page.getByRole('textbox', { name: 'Password' }).fill('TCY-bhb*bmh7bet@epf');
+await page.getByRole('button', { name: 'Log In' }).click();
+await page.getByRole('button', { name: 'Verify' }).click();
+await page.getByRole('textbox', { name: 'Verification Code' }).click();
+await page.getByRole('textbox', { name: 'Verification Code' }).fill('821096');
+await page.getByRole('button', { name: 'Verify' }).click();
+await expect(page.locator('records-entity-label')).toMatchAriaSnapshot(`- text: Account`);
+await expect(page.locator('records-entity-label')).toBeVisible();

@@ -28,4 +28,8 @@ export class SalesforceHelper {
   async query(soql: string){
     return await this.conn.query(soql);
   }
+
+  async createAccount(){
+    await this.conn.sobject("Account").create({ Name : 'My Account #1' });
+  }
 }
