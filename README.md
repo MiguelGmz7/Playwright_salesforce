@@ -2,6 +2,75 @@
 
 This project provides a complete setup for automated testing of Salesforce applications using Playwright.
 
+## Running with Docker / Podman
+
+The easiest way to run the tests without installing Node.js or browsers locally is to use the included container setup.
+
+### 1. Create your `.env` file
+
+```env
+SALESFORCE_URL=https://login.salesforce.com
+SALESFORCE_USERNAME=your-username@example.com
+SALESFORCE_PASSWORD=your-password
+SALESFORCE_SECURITY_TOKEN=your-security-token
+```
+
+### 2. Build the image
+
+```bash
+# Docker
+docker build -t playwright-salesforce .
+
+# Podman
+podman build -t playwright-salesforce .
+```
+
+### 3. Run the tests
+
+```bash
+# Docker
+docker run --rm --env-file .env playwright-salesforce
+
+# Podman
+podman run --rm --env-file .env playwright-salesforce
+```
+
+**Save reports to your host machine:**
+
+```bash
+# Docker
+docker run --rm --env-file .env \
+  -v ./test-results:/app/test-results \
+  -v ./playwright-report:/app/playwright-report \
+  playwright-salesforce
+
+# Podman (add :Z for SELinux relabelling on Fedora/RHEL)
+podman run --rm --env-file .env \
+  --userns=keep-id \
+  -v ./test-results:/app/test-results:Z \
+  -v ./playwright-report:/app/playwright-report:Z \
+  playwright-salesforce
+```
+
+**Run a specific suite:**
+
+```bash
+docker run --rm --env-file .env playwright-salesforce npm run test:salesforce
+podman run --rm --env-file .env playwright-salesforce npm run test:salesforce
+```
+
+**Using docker compose / podman compose:**
+
+```bash
+docker compose run --rm playwright
+# or
+podman compose run --rm playwright
+```
+
+> The default command runs Chromium only (`--project=chromium`). Override the `command` in [`docker-compose.yml`](docker-compose.yml) to add more browsers.
+
+---
+
 ## Prerequisites
 
 - Node.js (v14 or higher)
